@@ -1,0 +1,24 @@
+[project]
+name = "quick-scan"
+description = "API die een omgevingsvergunningaanvraag toetst aan de regels op de locatie."
+license = "EUPL-1.2"
+authors = [{ name = "Active Collective", email = "support@activecollective.nl" }]
+requires-python = ">=3.12"
+dynamic = ["dependencies"]
+
+[tool.setuptools.dynamic]
+dependencies = { file = ["requirements.txt"] }
+
+[tool.ruff]
+target-version = "py312"
+line-length = 120
+
+[tool.ruff.lint]
+# Pyflakes, fouten, bugbear, importvolgorde, moderne syntax, vereenvoudigingen. Formatter (ruff format) bewust nog niet toegepast.
+select = ["F", "E", "W", "B", "I", "UP", "C4", "SIM"]
+# E501: lange regels (o.a. promptteksten en URL's); E731/E741/SIM102/SIM108/SIM113/SIM117: bestaande stijlkeuzes, geen fouten.
+ignore = ["E501", "E731", "E741", "SIM102", "SIM108", "SIM113", "SIM117"]
+
+[tool.ruff.lint.per-file-ignores]
+# De tests vervangen eerst modules in sys.modules en importeren daarna.
+"tests/*" = ["E402"]

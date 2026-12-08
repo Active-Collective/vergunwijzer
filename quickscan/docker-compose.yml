@@ -1,0 +1,21 @@
+services:
+    app:
+        build: .
+        env_file:
+            - .env
+        environment:
+            API_KEY: '${FLASK_API_KEY}'
+        ports:
+            - 127.0.0.1:${APP_PORT:-5003}:5003
+        volumes:
+            - ./src:/app/src
+            - ./app.py:/app/app.py
+            - ./tests:/app/tests
+        restart: unless-stopped
+        networks:
+            vergunwijzer:
+                aliases:
+                    - quickscan
+networks:
+    vergunwijzer:
+        name: vergunwijzer-local

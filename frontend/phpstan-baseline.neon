@@ -1,0 +1,73 @@
+parameters:
+	ignoreErrors:
+		-
+			message: '#^If condition is always true\.$#'
+			identifier: if.alwaysTrue
+			count: 1
+			path: app/Actions/ApplicationDetailsDispatcher.php
+
+		-
+			message: '#^Call to function is_string\(\) with array\|null will always evaluate to false\.$#'
+			identifier: function.impossibleType
+			count: 1
+			path: app/Console/Commands/ReconstructAdviceRequests.php
+
+		-
+			message: '#^Instanceof between Exception and App\\Exceptions\\QuickScanRequestFailed will always evaluate to false\.$#'
+			identifier: instanceof.alwaysFalse
+			count: 1
+			path: app/Jobs/FetchApplicationRuleDataJob.php
+
+		-
+			message: '#^Method App\\Jobs\\FetchApplicationRuleDataJob\:\:handle\(\) should return false but returns true\.$#'
+			identifier: return.type
+			count: 2
+			path: app/Jobs/FetchApplicationRuleDataJob.php
+
+		-
+			message: '#^If condition is always false\.$#'
+			identifier: if.alwaysFalse
+			count: 1
+			path: app/Jobs/ProcessAdvice.php
+
+		-
+			message: '#^Call to function is_string\(\) with array\|null will always evaluate to false\.$#'
+			identifier: function.impossibleType
+			count: 1
+			path: app/Models/Application.php
+
+		-
+			message: '#^Match expression does not handle remaining value\: true$#'
+			identifier: match.unhandled
+			count: 1
+			path: app/Providers/AppServiceProvider.php
+
+		-
+			message: '#^Call to function is_int\(\) with int\<min, 428\>\|int\<430, max\> will always evaluate to true\.$#'
+			identifier: function.alreadyNarrowedType
+			count: 1
+			path: app/Services/ApplicationRuleDataRecoveryService.php
+
+		-
+			message: '#^Parameter \#1 \$array \(array\{\}\) to function array_values is empty, call has no effect\.$#'
+			identifier: arrayValues.empty
+			count: 1
+			path: app/Support/ArtikelSelectie.php
+
+		-
+			message: '#^Regex pattern is invalid\: Delimiter must not be alphanumeric, backslash, or NUL byte in pattern\: tekst\:dakkapel$#'
+			identifier: regexp.pattern
+			count: 1
+			path: app/Support/ArtikelSelectie.php
+
+		-
+			message: '#^Method App\\Support\\ArtikelVoorstel\:\:maak\(\) never returns array so it can be removed from the return type\.$#'
+			identifier: return.unusedType
+			count: 1
+			path: app/Support/ArtikelVoorstel.php
+
+		-
+			message: '#^Method App\\Support\\ArtikelVoorstel\:\:maak\(\) should return array\|null but returns string\|null\.$#'
+			identifier: return.type
+			count: 1
+			path: app/Support/ArtikelVoorstel.php

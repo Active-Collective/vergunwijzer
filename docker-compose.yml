@@ -1,0 +1,7 @@
+# Start het hele pakket als één Docker Compose-project: quickscan, frontend, MariaDB, Redis en Mailpit.
+# De composebestanden in quickscan/ en frontend/ worden hier samengevoegd (Docker Compose 2.20 of nieuwer) en delen één netwerk;
+# Laravel bereikt QuickScan binnen Docker via de naam 'quickscan'.
+name: vergunwijzer
+include:
+  - path: quickscan/docker-compose.yml
+  - path: frontend/docker-compose.yml
